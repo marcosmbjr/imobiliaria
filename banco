@@ -1,0 +1,29 @@
+
+CREATE DATABASE IF NOT EXISTS imobiliaria;
+USE imobiliaria;
+
+
+CREATE TABLE IF NOT EXISTS clientes (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(14) UNIQUE NOT NULL,
+    endereco VARCHAR(200) NOT NULL,
+    cidade VARCHAR(50) NOT NULL,
+    bairro VARCHAR(50) NOT NULL,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+
+CREATE TABLE IF NOT EXISTS imoveis (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    tipo_imovel VARCHAR(50) NOT NULL,
+    finalidade VARCHAR(20) NOT NULL,
+    localizacao VARCHAR(200) NOT NULL,
+    area_construida DECIMAL(10,2),
+    area_terreno DECIMAL(10,2),
+    quartos INT,
+    banheiros INT,
+    vagas_garagem INT,
+    descricao TEXT,
+    data_cadastro TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
